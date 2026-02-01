@@ -1,0 +1,29 @@
+{
+  "name": "rcbrowser",
+  "version": "1.0.0",
+  "description": "Remote controlled browser - allows remote control of URLs loaded in a webpage",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node -r dotenv/config src/server.ts",
+    "dev:watch": "ts-node-dev --respawn --transpile-only -r dotenv/config src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["remote-control", "browser", "sse", "iframe"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22.13.0",
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0"
+  }
+}

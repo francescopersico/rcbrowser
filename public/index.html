@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCBrowser - Remote Control Browser</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="status" class="waiting">
+            <span class="status-indicator"></span>
+            <span id="status-text">Waiting for URL...</span>
+        </div>
+        <div id="frame-container">
+            <div id="waiting-message" class="centered-message">
+                <h1>Waiting for URL</h1>
+                <p>The browser will load a URL when one is received via the API.</p>
+            </div>
+            <iframe id="browser-frame" style="display: none;"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const statusTextEl = document.getElementById('status-text');
+        const waitingMessageEl = document.getElementById('waiting-message');
+        const frameEl = document.getElementById('browser-frame');
+
+        // Connect to SSE endpoint
+        const evtSource = new EventSource('/events');
+
+        evtSource.onopen = () => {
+            console.log('SSE connection opened');
+            statusEl.className = 'connected';
+            statusTextEl.textContent = 'Connected - Waiting for URL...';
+        };
+
+        evtSource.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                console.log('Received SSE message:', data);
+
+                if (data.type === 'connected') {
+                    return;
+                }
+
+                if (data.url) {
+                    loadUrl(data.url);
+                }
+            } catch (error) {
+                console.error('Error parsing SSE message:', error);
+            }
+        };
+
+        evtSource.onerror = (error) => {
+            console.error('SSE error:', error);
+            statusEl.className = 'error';
+            statusTextEl.textContent = 'Connection error - retrying...';
+        };
+
+        function loadUrl(url) {
+            console.log('Loading URL:', url);
+            
+            // Update status
+            statusEl.className = 'active';
+            statusTextEl.textContent = `Loaded: ${url}`;
+            
+            // Hide waiting message, show iframe
+            waitingMessageEl.style.display = 'none';
+            frameEl.style.display = 'block';
+            
+            // Load URL in iframe
+            frameEl.src = url;
+        }
+
+        // Handle iframe load errors
+        frameEl.onerror = () => {
+            console.error('Failed to load URL in iframe');
+            statusEl.className = 'error';
+            statusTextEl.textContent = 'Error loading URL';
+        };
+    </script>
+</body>
+</html>

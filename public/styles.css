@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background-color: #2a2a2a;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #666;
+    transition: background-color 0.3s;
+}
+
+#status.waiting .status-indicator {
+    background-color: #f0ad4e;
+    animation: pulse 2s infinite;
+}
+
+#status.connected .status-indicator {
+    background-color: #5bc0de;
+}
+
+#status.active .status-indicator {
+    background-color: #5cb85c;
+}
+
+#status.error .status-indicator {
+    background-color: #d9534f;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+#frame-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.centered-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #888;
+}
+
+.centered-message h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #aaa;
+}
+
+.centered-message p {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+#browser-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: #fff;
+}
+
+#status-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 30px);
+}
