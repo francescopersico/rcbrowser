@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "ls -al && node dist/server.js",
     "dev": "ts-node -r dotenv/config src/server.ts",
     "dev:watch": "ts-node-dev --respawn --transpile-only -r dotenv/config src/server.ts",
     "typecheck": "tsc --noEmit"
