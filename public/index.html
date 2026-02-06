@@ -60,18 +60,14 @@
         };
 
         function loadUrl(url) {
-            console.log('Loading URL:', url);
+            console.log('Navigating to URL:', url);
             
             // Update status
             statusEl.className = 'active';
-            statusTextEl.textContent = `Loaded: ${url}`;
+            statusTextEl.textContent = `Navigating to: ${url}`;
             
-            // Hide waiting message, show iframe
-            waitingMessageEl.style.display = 'none';
-            frameEl.style.display = 'block';
-            
-            // Load URL in iframe
-            frameEl.src = url;
+            // Navigate current page to URL
+            window.location.href = url;
         }
 
         // Handle iframe load errors
